@@ -673,7 +673,7 @@ function crud(root,coll,title,fields,cols){
       b1.onclick=()=>{
         eid=r.id;
         fields.forEach(f=>{
-          inp[f.k].value=(f.k==="desc"?(r.description||r.details||r.eventDescription||r.desc||""):(r[f.k]||""));
+          inp[f.k].value=(f.k==="desc"?(r.desc||r.description||r.eventDescription||r.details||""):(r[f.k]||""));
         });
         h.textContent="Edit "+title;
         cx.hidden=false;
