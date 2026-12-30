@@ -537,6 +537,9 @@ footer .brand-copy{display:block}
 @media(max-width:760px){.about-section{padding-top:58px;padding-bottom:58px}.rules-board{height:auto;padding:20px}#hardBox{padding:20px}}
 
 
+/* Event fallback images are stored in repository root; suppress obsolete placeholder overlay */
+.event-photo-missing{display:none!important}
+
 /* TODAY'S LIBRARY VISITORS */
 .visitor-section{background:linear-gradient(135deg,#f4f7f7,#fff 55%,#eef5f3);position:relative;overflow:hidden}
 .visitor-section .section-head{text-align:center;margin:0 auto 34px}
@@ -908,13 +911,13 @@ footer .brand-copy{display:block}
     <div>
       <div class="event-photo-frame" id="eventPhotoFrame">
         <img class="event-photo active"
-             src="images/event1.jpg"
+             src="event1.jpg"
              alt="Quiz Competition photo 1">
         <img class="event-photo"
-             src="images/event2.jpg"
+             src="event2.jpg"
              alt="Original Quiz Competition photo 2">
         <img class="event-photo"
-             src="images/event3.jpg"
+             src="event3.jpg"
              alt="Original Quiz Competition photo 3">
         <div class="event-photo-missing" id="eventPhotoMissing">
           <strong>Library Event Photos</strong>
