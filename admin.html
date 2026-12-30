@@ -148,23 +148,24 @@ onAuthStateChanged(auth,async u=>{
 
     initContent();
 
-    onSnapshot(collection(db,"registrations"),s=>{
+    /* Registration form stores applicant profiles in users/{uid}; read that same collection here. */
+    onSnapshot(collection(db,"users"),s=>{
       rows=s.docs.map(d=>{
         const x=d.data();
         return {
           id:d.id,
-          name:x.fullName || "",
-          role:x.requestedRole || "",
-          dept:x.department || "",
-          cls:x.class || "",
-          idNo:x.rollNumber || "",
-          email:x.email || "",
+          name:x.name || x.fullName || "",
+          role:x.role || x.requestedRole || "",
+          dept:x.dept || x.department || "",
+          cls:x.cls || x.class || "",
+          idNo:x.idNo || x.rollNumber || "",
+          email:x.email || x.authEmail || "",
           status:x.status || "pending"
         };
-      });
+      }).filter(r=>["student","staff","admin"].includes(String(r.role).toLowerCase()));
       drawU();
     },err=>{
-      console.error("Registration loading error:",err);
+      console.error("User registrations loading error:",err);
       $("rows").innerHTML="<tr><td colspan='7'>Error loading registrations: "+esc(err.message)+"</td></tr>";
     });
 
@@ -261,19 +262,7 @@ function drawU(){
           if(!confirm("Approve "+r.name+"?"))return;
 
           try{
-            await setDoc(doc(db,"users",r.id),{
-              name:r.name,
-              role:r.role,
-              dept:r.dept,
-              cls:r.cls,
-              idNo:r.idNo,
-              email:r.email,
-              authEmail:r.email,
-              status:"approved",
-              createdAt:serverTimestamp()
-            },{merge:true});
-
-            await updateDoc(doc(db,"registrations",r.id),{
+            await updateDoc(doc(db,"users",r.id),{
               status:"approved",
               approvedAt:serverTimestamp()
             });
@@ -313,17 +302,10 @@ function drawU(){
           if(!confirm("Reject "+r.name+"?"))return;
 
           try{
-            await updateDoc(doc(db,"registrations",r.id),{
+            await updateDoc(doc(db,"users",r.id),{
               status:"rejected",
               rejectedAt:serverTimestamp()
             });
-
-            const userRef=doc(db,"users",r.id);
-            const userSnap=await getDoc(userRef);
-
-            if(userSnap.exists()){
-              await updateDoc(userRef,{status:"rejected"});
-            }
 
           }catch(err){
             alert("Reject failed: "+err.message);
@@ -335,7 +317,7 @@ function drawU(){
         if(!confirm("Delete "+r.name+" registration?"))return;
 
         try{
-          await deleteDoc(doc(db,"registrations",r.id));
+          await deleteDoc(doc(db,"users",r.id));
           alert("Registration deleted.");
         }catch(err){
           alert("Delete failed: "+err.message);
