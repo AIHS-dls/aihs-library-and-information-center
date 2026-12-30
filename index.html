@@ -554,6 +554,74 @@ footer .brand-copy{display:block}
 @media(max-width:520px){.visitor-grid{gap:12px}.visitor-card{padding:18px 8px}.visitor-ring{width:112px;height:112px}.visitor-ring b{font-size:29px}}
 
 
+
+/* ===== MOBILE VIEW FIX (compact header, readable sections, no overflow) ===== */
+@media (max-width: 760px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  .ph { width:100%; }
+  .ph-in { width:100%; min-width:0; flex-wrap:nowrap; align-items:center; gap:8px; padding:9px 12px; }
+  .ph-brand { flex:1 1 auto; min-width:0; gap:8px; }
+  .ph-brand img { flex:0 0 40px; width:40px; height:40px; }
+  .ph-brand span { min-width:0; }
+  .ph-brand b { font-size:clamp(11px, 3.1vw, 13px); line-height:1.22; white-space:normal; overflow-wrap:anywhere; }
+  .ph-brand small { display:block; font-size:9px; line-height:1.25; letter-spacing:.5px; white-space:normal; }
+  .ph-actions { flex:0 0 auto; margin-left:0; }
+  .ph-search { min-width:36px; min-height:38px; justify-content:center; }
+  .mobile-menu-btn { flex:0 0 38px; width:38px; height:38px; }
+  .mobile-nav { max-height:calc(100dvh - 65px); overflow-y:auto; }
+  .mobile-nav a { font-size:14px; padding:11px 6px; }
+  .hero { min-height:0; padding:58px 6% 52px; background-position:60% center; }
+  .hero h1 { font-size:clamp(32px, 9vw, 45px); line-height:1.12; overflow-wrap:anywhere; }
+  .hero p { font-size:15px; line-height:1.65; }
+  .hero-actions { align-items:stretch; }
+  .hero-actions .btn { text-align:center; flex:1 1 120px; margin:0; }
+  section { padding:44px 6%; }
+  .section-head h2 { font-size:clamp(27px, 7.5vw, 36px); overflow-wrap:anywhere; }
+  .section-head p { font-size:15px; }
+  .search-band { padding:20px 6%; }
+  .search-box { width:100%; gap:9px; }
+  .search-box input { min-height:48px; }
+  .search-box button { min-height:46px; white-space:normal; }
+  .grid { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .card { padding:20px; min-width:0; }
+  #resources .card { min-height:0; padding:22px; }
+  #resources .card h3 { font-size:21px; }
+  .about-layout { grid-template-columns:minmax(0,1fr); gap:22px; }
+  .hours, #hardBox, .rules-board { min-width:0; overflow-wrap:anywhere; }
+  #hardBox .n { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  #hardBox .n span { min-width:0; flex:1; }
+  #hardBox .n b { flex:0 0 auto; font-size:18px; }
+  #hardBox .n.tot b { font-size:23px; }
+  .rules-heading { align-items:flex-start; gap:9px; }
+  .rules-heading h3 { font-size:16px; overflow-wrap:anywhere; }
+  .event { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .event-photo-frame { height:clamp(200px, 62vw, 280px); }
+  .event h2 { font-size:clamp(24px, 6.8vw, 29px); line-height:1.25; overflow-wrap:anywhere; }
+  .event-details p { font-size:15px; line-height:1.7; }
+  .visitor-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .visitor-card { min-width:0; padding:15px 7px; border-radius:15px; }
+  .visitor-card h3, .visitor-card p { overflow-wrap:anywhere; }
+  .visitor-ring { width:clamp(84px, 27vw, 112px); height:clamp(84px, 27vw, 112px); }
+  .visitor-ring b { font-size:clamp(23px, 7vw, 30px); }
+  .qr-panel { grid-template-columns:minmax(0,1fr) 90px; }
+  .qr-image { width:86px; height:86px; }
+  .coll { grid-template-columns:minmax(0,1fr); }
+  .res-item { grid-template-columns:minmax(0,1fr); }
+  .faculty-panel, .plagiarism-panel { padding:22px; }
+  .footer-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+  footer { padding:35px 6% 18px; }
+  img, video, iframe { max-width:100%; }
+}
+@media (max-width: 380px) {
+  .ph-in { padding:8px 9px; gap:6px; }
+  .ph-brand img { width:36px; height:36px; flex-basis:36px; }
+  .ph-brand b { font-size:11px; }
+  .ph-brand small { font-size:8px; }
+  .mobile-menu-btn { flex-basis:35px; width:35px; height:35px; }
+  .ph-search { padding:8px; }
+  .visitor-grid { grid-template-columns:minmax(0,1fr); }
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
