@@ -31,6 +31,7 @@
   <button data-t="at">Attendance</button>
   <button data-t="wv">Website Visitors</button>
   <button data-t="nu">Add Users</button>
+  <button data-t="fb">Student Feedback</button>
 </div>
 
 <div class="panel" id="p-users">
@@ -105,6 +106,7 @@
 <div id="p-at" hidden></div>
 <div id="p-wv" hidden></div>
 <div id="p-nu" hidden></div>
+<div id="p-fb" hidden><div class="panel"><h2>Student Feedback &amp; Suggestions</h2><p style="color:#5b6b75">Feedback submitted by approved students and staff.</p><div class="tw"><table><thead><tr><th>Name</th><th>College ID</th><th>Department / Class</th><th>Type</th><th>Rating</th><th>Message</th></tr></thead><tbody id="feedbackRows"><tr><td colspan="6">Loading feedback…</td></tr></tbody></table></div></div></div>
 </div>
 
 <script type="module">
@@ -160,10 +162,12 @@ onAuthStateChanged(auth,async u=>{
           cls:x.cls || x.class || "",
           idNo:x.idNo || x.rollNumber || "",
           email:x.email || x.authEmail || "",
-          status:x.status || "pending"
+          status:x.status || "pending",
+          latestFeedback:x.latestFeedback || null
         };
       }).filter(r=>["student","staff","admin"].includes(String(r.role).toLowerCase()));
       drawU();
+      drawFeedback();
     },err=>{
       console.error("User registrations loading error:",err);
       $("rows").innerHTML="<tr><td colspan='7'>Error loading registrations: "+esc(err.message)+"</td></tr>";
@@ -191,7 +195,7 @@ $("mt").onclick=e=>{
   const t=e.target.dataset.t;
   if(!t)return;
 
-  ["users","res","jr","ev","bu","ab","at","wv","nu"].forEach(k=>{
+  ["users","res","jr","ev","bu","ab","at","wv","nu","fb"].forEach(k=>{
     $("p-"+k).hidden=k!==t;
   });
 
@@ -203,6 +207,14 @@ $("mt").onclick=e=>{
 /* ---------- registrations ---------- */
 $("q").oninput=()=>drawU();
 
+function drawFeedback(){
+ const body=$("feedbackRows");if(!body)return;body.innerHTML="";
+ const entries=rows.filter(r=>r.latestFeedback&&r.latestFeedback.message).sort((a,b)=>{
+  const av=a.latestFeedback.submittedAt?.seconds||0,bv=b.latestFeedback.submittedAt?.seconds||0;return bv-av;
+ });
+ if(!entries.length){body.innerHTML="<tr><td colspan='6'>No feedback received yet.</td></tr>";return;}
+ entries.forEach(r=>{const tr=document.createElement("tr");[r.name,r.idNo,r.dept+" / "+r.cls,r.latestFeedback.type,String(r.latestFeedback.rating||"—")+"/5",r.latestFeedback.message].forEach(v=>{const td=document.createElement("td");td.textContent=v||"—";tr.appendChild(td);});body.appendChild(tr);});
+}
 function drawU(){
   const t=$("tabs");
   t.innerHTML="";
