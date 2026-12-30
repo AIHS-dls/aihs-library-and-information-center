@@ -947,28 +947,69 @@ footer .brand-copy{display:block}
 
 </main>
 
+<style>
+/* PREMIUM MULTI-COLUMN FOOTER */
+footer#contact{position:relative;overflow:hidden;padding:64px 7% 22px;background:radial-gradient(ellipse at 12% 0%,rgba(22,125,120,.28),transparent 38%),linear-gradient(135deg,#061b2b,#0b2d40 58%,#092338);color:#dce8ed;border-top:3px solid #e6ad42}
+footer#contact:before{content:"";position:absolute;inset:14px 18px 10px;border:1px solid rgba(230,173,66,.13);border-radius:24px;pointer-events:none}
+.footer-grid{position:relative;max-width:1450px;margin:auto;display:grid;grid-template-columns:1.45fr 1fr 1fr 1.15fr;gap:34px}
+.footer-brand{display:inline-flex;align-items:center;gap:14px;margin-bottom:18px}
+footer#contact .brand-logo{width:66px;height:66px;border:2px solid #e6ad42;box-shadow:0 0 0 5px rgba(230,173,66,.10);padding:4px}
+footer#contact .brand-title{display:block;font:800 16px/1.45 "Manrope",Arial,sans-serif;color:#fff;max-width:270px}
+footer#contact .brand small{display:block;margin-top:5px;color:#ffcc69;font-size:11px;letter-spacing:1.5px;font-weight:800}
+.footer-about{max-width:330px;color:#c3d2dc;font-size:14px;line-height:1.85}
+.footer-col h3{margin:4px 0 18px;color:#ffcc69;font:800 14px "Manrope",Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+.footer-links{display:grid;gap:10px}
+.footer-links a{width:max-content;max-width:100%;font-size:14px;color:#d7e3e9;transition:color .2s,transform .2s}
+.footer-links a:before{content:"›";color:#e6ad42;font-weight:900;margin-right:9px}
+.footer-links a:hover{color:#ffcc69;transform:translateX(3px)}
+.footer-contact-card{padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.045)}
+.footer-contact-card p{margin:6px 0;font-size:13px;line-height:1.75;color:#d7e3e9}
+.footer-contact-card a{color:#ffcc69;font-weight:800}
+.footer-bottom{position:relative;max-width:1450px;margin:36px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer-bottom p{margin:0;font-size:12px;color:#aebfca}
+.footer-motto{font-weight:800;letter-spacing:1px;color:#ffcc69!important}
+@media(max-width:1000px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media(max-width:600px){footer#contact{padding:48px 6% 20px}.footer-grid{grid-template-columns:1fr;gap:25px}.footer-bottom{align-items:flex-start;flex-direction:column}.footer-brand{align-items:flex-start}footer#contact .brand-title{font-size:14px}}
+</style>
 <footer id="contact">
   <div class="footer-grid">
-    <div>
-      <a class="brand" href="#home">
-        <img class="brand-logo" src="logo.jpg" alt="AIHS Logo">
+    <div class="footer-col">
+      <a class="brand footer-brand" href="#home">
+        <img class="brand-logo" src="logo.jpg" alt="Acharya Institute of Health Sciences Logo">
         <span class="brand-copy">
           <span class="brand-title">ACHARYA INSTITUTE OF HEALTH SCIENCES</span>
-          <small>LIBRARY &amp; INFORMATION CENTER</small>
+          <small>AIHS LIBRARY &amp; INFORMATION CENTER</small>
         </span>
       </a>
-      <p>A welcoming space for learning, teaching and research.</p>
-      <p>Acharya Institute of Health Sciences, Bengaluru</p>
+      <p class="footer-about">A welcoming academic space dedicated to learning, teaching, research, knowledge discovery and the growth of our college community.</p>
+      <p class="footer-about"><strong>College:</strong> Acharya Institute of Health Sciences, Bengaluru</p>
     </div>
-    <div>
-      <h3>Contact</h3>
-      <p>Library and Information Center</p>
-      <p><a href="mailto:librarian@aihs.ac.in">librarian@aihs.ac.in</a></p>
-      <p><a href="#home">Back to top ↑</a></p>
+    <div class="footer-col">
+      <h3>Website Sections</h3>
+      <div class="footer-links">
+        <a href="#home">Home</a><a href="#resources">Library Resources</a><a href="#about">About the Library</a><a href="#services">Library Services</a><a href="#todayVisitors">Today's Library Visitors</a><a href="#plagiarism">Plagiarism Support</a><a href="#recognition">Best Library Users</a><a href="#faculty">Faculty Achievements</a><a href="#events">Library Events</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Important Links</h3>
+      <div class="footer-links">
+        <a href="login.html">Student &amp; Staff Login</a><a href="register.html">New User Registration</a><a href="#resources">E-Books &amp; Study Materials</a><a href="#resources">Question Papers</a><a href="#resources">Journals &amp; Databases</a><a href="#todayVisitors">Library Entry Register</a><a href="#about">Library Working Hours</a><a href="#home">AIHS Library Homepage</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Contact &amp; Information</h3>
+      <div class="footer-contact-card">
+        <p><strong>ACHARYA INSTITUTE OF HEALTH SCIENCES</strong></p>
+        <p>AIHS Library and Information Center<br>Bengaluru, Karnataka, India</p>
+        <p><strong>Library Email</strong><br><a href="mailto:librarian@aihs.ac.in">librarian@aihs.ac.in</a></p>
+        <p><strong>Library Hours</strong><br>Monday – Saturday: 9:00 AM – 5:00 PM<br>Sunday &amp; Government Holidays: Closed</p>
+      </div>
     </div>
   </div>
-  <div class="copyright">
-    © 2026 AIHS Library and Information Center · Learn · Discover · Grow
+  <div class="footer-bottom">
+    <p>© 2026 Acharya Institute of Health Sciences · AIHS Library and Information Center. All rights reserved.</p>
+    <p class="footer-motto">LEARN · DISCOVER · GROW</p>
+    <p><a href="#home">Back to Top ↑</a></p>
   </div>
 </footer>
 
