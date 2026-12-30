@@ -1391,7 +1391,8 @@ const byNew=(a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.crea
         details.appendChild(el("div","eyebrow","Library Event"));
         details.appendChild(el("h2",null,e.title||"Library Event"));
         if(e.date)details.appendChild(el("p","event-date",e.date));
-        const eventDescription=e.description||e.details||e.eventDescription||e.desc||"";
+        /* Prefer the current Admin form field; legacy aliases may contain stale text. */
+        const eventDescription=e.desc||e.description||e.eventDescription||e.details||"";
         if(eventDescription)details.appendChild(el("p",null,eventDescription));
         if(e.status){const p=el("p");p.appendChild(el("strong",null,"Status: "));p.appendChild(document.createTextNode(e.status));details.appendChild(p);}
         w.appendChild(left);w.appendChild(details);cards.push(w);
