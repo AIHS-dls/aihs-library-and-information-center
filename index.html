@@ -8,7 +8,10 @@
 <meta name="description" content="AIHS Library and Information Center at Acharya Institute of Health Sciences, Bengaluru. Access library services, e-books, study notes, question papers, journals, databases, events and library information.">
 <meta name="keywords" content="AIHS Library, AIHS Library and Information Center, Acharya Institute of Health Sciences Library, Acharya Institute Library, college library Bengaluru, digital library, e-books, study notes, question papers, journals, databases">
 <meta name="author" content="AIHS Library and Information Center">
+<meta name="googlebot" content="index, follow, max-image-preview:large">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:image" content="https://aihs-dls.github.io/aihs-library-and-information-center/logo.jpg">
 <link rel="canonical" href="https://aihs-dls.github.io/aihs-library-and-information-center/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AIHS Library and Information Center | Acharya Institute of Health Sciences">
@@ -22,21 +25,37 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Library",
-  "name": "AIHS Library and Information Center",
-  "alternateName": ["AIHS Library", "Acharya Institute of Health Sciences Library"],
-  "url": "https://aihs-dls.github.io/aihs-library-and-information-center/",
-  "image": "https://aihs-dls.github.io/aihs-library-and-information-center/logo.jpg",
-  "parentOrganization": {
-    "@type": "CollegeOrUniversity",
-    "name": "Acharya Institute of Health Sciences"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Bengaluru",
-    "addressRegion": "Karnataka",
-    "addressCountry": "IN"
-  }
+  "@graph": [
+    {
+      "@type": "Library",
+      "@id": "https://aihs-dls.github.io/aihs-library-and-information-center/#library",
+      "name": "AIHS Library and Information Center",
+      "alternateName": ["AIHS Library", "Acharya Institute of Health Sciences Library"],
+      "url": "https://aihs-dls.github.io/aihs-library-and-information-center/",
+      "image": "https://aihs-dls.github.io/aihs-library-and-information-center/logo.jpg",
+      "description": "The official library website of Acharya Institute of Health Sciences, Bengaluru, providing information about library services, e-books, study notes, question papers, journals, databases and events for the AIHS community.",
+      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "Acharya Institute of Health Sciences"},
+      "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://aihs-dls.github.io/aihs-library-and-information-center/#website",
+      "url": "https://aihs-dls.github.io/aihs-library-and-information-center/",
+      "name": "AIHS Library and Information Center",
+      "alternateName": "AIHS Library",
+      "inLanguage": "en-IN",
+      "publisher": {"@id": "https://aihs-dls.github.io/aihs-library-and-information-center/#library"}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://aihs-dls.github.io/aihs-library-and-information-center/#webpage",
+      "url": "https://aihs-dls.github.io/aihs-library-and-information-center/",
+      "name": "AIHS Library and Information Center | Acharya Institute of Health Sciences",
+      "isPartOf": {"@id": "https://aihs-dls.github.io/aihs-library-and-information-center/#website"},
+      "about": {"@id": "https://aihs-dls.github.io/aihs-library-and-information-center/#library"},
+      "inLanguage": "en-IN"
+    }
+  ]
 }
 </script>
 
@@ -722,6 +741,14 @@ footer .brand-copy{display:block}
   </form>
   <p class="no-results" id="searchMessage">No matching resource category found. Try another keyword.</p>
 </div>
+
+<section id="library-introduction" aria-labelledby="library-intro-title" style="padding:42px 7%;background:#f7f5ef">
+  <div style="max-width:1100px;margin:0 auto">
+    <p style="margin:0 0 8px;color:#167d78;font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase">Official AIHS Library Website · Bengaluru, Karnataka</p>
+    <h2 id="library-intro-title" style="margin:0 0 12px;color:#102c3b;font-family:Georgia,serif;font-size:clamp(25px,3vw,34px);line-height:1.25">AIHS Library and Information Center</h2>
+    <p style="margin:0;color:#53646b;font-size:15px;line-height:1.85">The AIHS Library and Information Center at Acharya Institute of Health Sciences, Bengaluru, supports the academic and research needs of the college community. This digital library website provides information about library services, e-books, study notes, question papers, journals, databases, academic events and library activities. Approved AIHS students and staff can sign in to access member resources. The library is open Monday to Saturday, 9:00 AM to 5:00 PM, and is closed on Sundays and government holidays.</p>
+  </div>
+</section>
 
 <section id="resources">
   <div class="section-head">
