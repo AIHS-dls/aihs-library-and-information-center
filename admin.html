@@ -127,8 +127,19 @@ let editId=null;
 let links={};
 
 $("out").onclick=async()=>{
-  await signOut(auth);
-  location.href="index.html";
+  const button=$("out");
+  if(button.disabled)return;
+  button.disabled=true;
+  button.textContent="Signing out…";
+  try{
+    await signOut(auth);
+    location.replace("index.html");
+  }catch(err){
+    console.error("Admin sign out failed:",err);
+    button.disabled=false;
+    button.textContent="Sign out";
+    alert("Logout ಆಗಲಿಲ್ಲ. Internet connection ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");
+  }
 };
 
 onAuthStateChanged(auth,async u=>{
