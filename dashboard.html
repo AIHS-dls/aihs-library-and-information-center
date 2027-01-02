@@ -44,7 +44,7 @@
 <div class="pw-panel" id="pwPanel"><div class="panel"><h2>Change password</h2><form id="pf"><div class="row"><div><label for="cp">Current password</label><input id="cp" type="password" required></div><div><label for="np">New password (min 6)</label><input id="np" type="password" minlength="6" required></div></div><p style="margin-top:14px"><button class="btn">Change password</button> <button type="button" class="btn" id="pwClose" style="background:#e9eef0;box-shadow:none">Close</button></p><p class="msg" id="pm"></p></form></div></div>
 </div>
 <script type="module">
-import {auth,db,profile,go,signOut,onAuthStateChanged,collection,onSnapshot,esc,changePassword,doc,updateDoc,serverTimestamp} from "./fb.js";
+import {auth,db,profile,go,signOut,onAuthStateChanged,collection,onSnapshot,esc,changePassword,doc,getDoc,updateDoc,serverTimestamp} from "./fb.js";
 const $=id=>document.getElementById(id);
 $("out").onclick=async()=>{const button=$("out");if(button.disabled)return;button.disabled=true;button.textContent="Signing out…";try{await signOut(auth);location.replace("index.html");}catch(err){console.error("Sign out failed:",err);button.disabled=false;button.textContent="Sign out";alert("Logout ಆಗಲಿಲ್ಲ. Internet connection ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.");}};
 $("pwToggle").onclick=()=>{$("pwPanel").classList.toggle("open");if($("pwPanel").classList.contains("open"))$("cp").focus();};
@@ -60,14 +60,47 @@ onAuthStateChanged(auth,async u=>{
  $("profileInfo").textContent="Name: "+(p.name||"—")+"  |  College ID / User ID: "+(p.idNo||"—");
  const b=$("box");
  if(p.status==="pending"){
-  b.innerHTML="<h2>Waiting for approval</h2><p>Your registration is with the library admin. You can open resources once it is approved. This page will update automatically after approval.</p><span class=\"badge pending\">Pending</span>";
+  b.innerHTML="<h2>Approval pending</h2><p>ನಿಮ್ಮ Registration ಅನ್ನು Admin ಪರಿಶೀಲಿಸುತ್ತಿದ್ದಾರೆ. ಅನುಮೋದನೆ ದೊರೆತ ತಕ್ಷಣ ಈ ಪುಟ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆರೆಯುತ್ತದೆ.</p><span class='badge pending'>Pending</span><p id='approvalCheckMessage' aria-live='polite'>Approval status ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</p><button class='btn' type='button' id='checkApprovalNow'>Refresh status</button>";
+  let approvalDone=false,approvalBusy=false;
+  const applyApprovalStatus=latest=>{
+   if(approvalDone||!latest)return;
+   if(latest.status==="approved"){
+    approvalDone=true;
+    $("approvalCheckMessage").textContent="ನಿಮ್ಮ Registration ಅನುಮೋದಿಸಲಾಗಿದೆ. Dashboard ತೆರೆಯುತ್ತಿದೆ…";
+    location.replace("dashboard.html?approved="+Date.now());
+   }else if(latest.status==="rejected"){
+    approvalDone=true;
+    b.innerHTML="<h2>Registration not approved</h2><p>ದಯವಿಟ್ಟು Librarian ಅವರನ್ನು ಸಂಪರ್ಕಿಸಿ: librarian@aihs.ac.in</p><span class='badge rejected'>Rejected</span>";
+   }
+  };
+  const checkApproval=async()=>{
+   if(approvalBusy||approvalDone)return;
+   approvalBusy=true;
+   try{
+    const latest=await getDoc(doc(db,"users",u.uid));
+    if(!latest.exists()){location.replace("register.html");return;}
+    applyApprovalStatus(latest.data());
+    if(!approvalDone&&$("approvalCheckMessage"))$("approvalCheckMessage").textContent="ಇನ್ನೂ ಅನುಮೋದನೆ ಬಾಕಿಯಿದೆ. ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮತ್ತೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.";
+   }catch(err){
+    console.error("Approval status check:",err);
+    if($("approvalCheckMessage"))$("approvalCheckMessage").textContent="Status ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. Internet ಪರಿಶೀಲಿಸಿ; ಮತ್ತೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ.";
+   }finally{approvalBusy=false;}
+  };
   onSnapshot(doc(db,"users",u.uid),snap=>{
    if(!snap.exists()){location.replace("register.html");return;}
-   const latest=snap.data();
-   if(latest.status==="approved"||latest.status==="rejected")location.reload();
-  },err=>{console.error("Approval status listener:",err);});
+   applyApprovalStatus(snap.data());
+  },err=>{
+   console.error("Approval status listener:",err);
+   if($("approvalCheckMessage"))$("approvalCheckMessage").textContent="Live update ಸಂಪರ್ಕ ಲಭ್ಯವಿಲ್ಲ. ಸ್ವಯಂಚಾಲಿತ ಮರುಪರಿಶೀಲನೆ ಮುಂದುವರಿಯುತ್ತದೆ.";
+  });
+  $("checkApprovalNow").onclick=checkApproval;
+  checkApproval();
+  const approvalTimer=setInterval(()=>{
+   if(approvalDone){clearInterval(approvalTimer);return;}
+   checkApproval();
+  },15000);
   return;
-}
+ }
  if(p.status==="rejected"){b.innerHTML="<h2>Registration not approved</h2><p>Please contact the librarian: librarian@aihs.ac.in</p><span class='badge rejected'>Rejected</span>";return;}
  b.innerHTML="<h2 style='font-size:28px;line-height:1.25;margin-bottom:10px'>Welcome, "+esc(p.name||"Library Member")+"</h2><p style='margin:0 0 12px;color:#5b6b75'>"+esc(p.dept||"")+" · "+esc(p.cls||"")+"</p><section class='profile-editor'><div class='profile-photo-wrap'><img id='profilePhotoPreview' class='profile-photo' alt='Profile photo' hidden><div id='profilePhotoEmpty' class='profile-photo-placeholder'>No photo</div><label for='profilePhotoFile'>Change photo</label><input id='profilePhotoFile' type='file' accept='image/*' hidden></div><div><h3>My Profile</h3><form id='profileEditForm'><div class='profile-fields'><div><label>Full name</label><input id='editProfileName' maxlength='100' required></div><div><label>Email</label><input id='editProfileEmail' type='email' maxlength='150'></div><div><label>Department</label><input id='editProfileDept' maxlength='100'></div><div><label>Year / Class</label><input id='editProfileClass' maxlength='60'></div></div><div class='profile-actions'><button class='btn' type='submit'>Save profile</button><button class='btn' type='button' id='removeProfilePhoto'>Remove photo</button></div><p id='profileEditMessage' class='profile-message'></p></form></div></section>
 <section class="member-overview" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0">
