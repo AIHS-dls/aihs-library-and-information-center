@@ -55,7 +55,7 @@ function driveFile(url){if(!url)return "";const s=String(url).trim();if(/^https:
 onAuthStateChanged(auth,async u=>{
  if(!u){location.replace("index.html");return;}
  try{
- const p=await profile(u);if(!p){location.replace("register.html");return;}
+ const p=await Promise.race([profile(u),new Promise((_,reject)=>setTimeout(()=>reject(new Error("Profile loading timed out. Please check your internet connection and try again.")),12000))]);if(!p){location.replace("register.html");return;}
  if(go(p)==="admin.html"){location.href="admin.html";return;}
  $("profileInfo").textContent="Name: "+(p.name||"—")+"  |  College ID / User ID: "+(p.idNo||"—");
  const b=$("box");
