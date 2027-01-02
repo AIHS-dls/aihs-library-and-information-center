@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aihs-dls.github.io/aihs-library-and-information-center/sitemap.xml
